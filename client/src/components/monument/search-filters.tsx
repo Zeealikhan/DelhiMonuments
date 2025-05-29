@@ -69,10 +69,15 @@ export default function SearchFilters({ filters, onFiltersChange }: SearchFilter
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Regions</SelectItem>
-                <SelectItem value="Shahjahanabad">Shahjahanabad</SelectItem>
+                <SelectItem value="Shahjahanabad">Shahjahanabad (Old Delhi)</SelectItem>
                 <SelectItem value="Tughlaqabad">Tughlaqabad</SelectItem>
                 <SelectItem value="Jahanpanah">Jahanpanah</SelectItem>
-                <SelectItem value="British Delhi">British Delhi</SelectItem>
+                <SelectItem value="Siri">Siri</SelectItem>
+                <SelectItem value="Firozabad">Firozabad</SelectItem>
+                <SelectItem value="Purana Qila">Purana Qila (Dinpanah)</SelectItem>
+                <SelectItem value="British Delhi">British Delhi (New Delhi)</SelectItem>
+                <SelectItem value="Mehrauli">Mehrauli</SelectItem>
+                <SelectItem value="Hauz Khas">Hauz Khas</SelectItem>
               </SelectContent>
             </Select>
           </div>
