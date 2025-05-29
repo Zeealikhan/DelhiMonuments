@@ -1,0 +1,82 @@
+Create a full-stack web application using Next.js 14 (App Router) and React that serves as a tourist guide and historical handbook for Delhi's monuments. The app should be content-rich, interactive, and optimized for tourists and history enthusiasts.
+
+✳️ The app will be built with:
+
+React + Next.js 14 (App Router)
+
+TailwindCSS for styling
+
+Drizzle ORM with SQLite or PostgreSQL for database
+
+Shadcn UI for components
+
+UploadThing or Cloudinary for image uploads
+
+Leaflet.js or Mapbox for interactive maps
+
+Optional: Admin protected routes using NextAuth or Clerk
+
+🔍 Core Features:
+Monument Listing Page:
+
+List of Delhi monuments with search and filter options.
+
+Search by:
+
+Monument name (official + alternate names)
+
+Historic regions like Shahjahanabad, Tughlaqabad, Jahanpanah
+
+British-era Zails
+
+Monument Detail Page:
+
+Description compiled from multiple historical sources (e.g., Tarikh-e-Farishta, Asar-us-Sanadeed, Maulana Zafar Hasan’s ASI list)
+
+Display original Urdu text + English translation
+
+Source references (book name, volume, page)
+
+Interactive Map Integration:
+
+Old Delhi map with clickable markers
+
+Clicking a monument takes user to its detail page
+
+Photo Gallery with Public Contribution:
+
+Visitors can upload photos
+
+Other users can "verify" if the photo belongs to the correct monument
+
+Admin has control to approve or reject images to prevent spam
+
+Admin Panel (Protected):
+
+Add new monuments
+
+Add source references
+
+Moderate public uploads
+
+Soulful UI/UX:
+
+Heritage-inspired design
+
+Smooth transitions and subtle animations
+
+🎯 Goals:
+Promote cultural awareness through authentic, referenced historical data.
+
+Serve both international and local tourists.
+
+Allow community contribution with quality control.
+
+✅ Extra Instructions (optional):
+Create database schema for Monument, Source, Photo, and User.
+
+Use Tailwind’s utility classes for styling.
+
+Write clean, modular, and scalable code.
+
+Note: This is just the starting structure. The actual monument data and sources will be manually curated and added progressively by the admin.
