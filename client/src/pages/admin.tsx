@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import AdminDashboard from "@/components/admin/admin-dashboard";
 import MonumentForm from "@/components/admin/monument-form";
 import PhotoModeration from "@/components/admin/photo-moderation";
+import SourceManagement from "@/components/admin/source-management";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function Admin() {
@@ -168,24 +169,7 @@ export default function Admin() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
               >
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="font-playfair text-heritage-deep">
-                      Source Management
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-center py-12">
-                      <BookOpen className="w-16 h-16 text-heritage-brass mx-auto mb-4 opacity-50" />
-                      <h3 className="text-lg font-semibold text-heritage-deep mb-2">
-                        Source Management Coming Soon
-                      </h3>
-                      <p className="text-heritage-brown">
-                        This feature will allow you to add and manage historical source references.
-                      </p>
-                    </div>
-                  </CardContent>
-                </Card>
+                <SourceManagement />
               </motion.div>
             </TabsContent>
           </Tabs>

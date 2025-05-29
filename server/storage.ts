@@ -206,6 +206,49 @@ export class MemStorage implements IStorage {
       uploadedAt: new Date(),
     };
     this.photos.set(photo1.id, photo1);
+
+    // Add some pending photos for moderation
+    const pendingPhoto1: Photo = {
+      id: this.currentPhotoId++,
+      monumentId: humayunsTomb.id,
+      uploadedBy: user.id,
+      filename: "humayuns_tomb_garden.jpg",
+      caption: "Morning view of the beautiful Mughal gardens",
+      isVerified: false,
+      isApproved: false,
+      verificationCount: 0,
+      reportCount: 0,
+      uploadedAt: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
+    };
+    this.photos.set(pendingPhoto1.id, pendingPhoto1);
+
+    const pendingPhoto2: Photo = {
+      id: this.currentPhotoId++,
+      monumentId: qutubMinar.id,
+      uploadedBy: user.id,
+      filename: "qutub_minar_sunset.jpg",
+      caption: "Golden hour at the tallest brick minaret",
+      isVerified: false,
+      isApproved: false,
+      verificationCount: 1,
+      reportCount: 0,
+      uploadedAt: new Date(Date.now() - 5 * 60 * 60 * 1000), // 5 hours ago
+    };
+    this.photos.set(pendingPhoto2.id, pendingPhoto2);
+
+    const pendingPhoto3: Photo = {
+      id: this.currentPhotoId++,
+      monumentId: redFort.id,
+      uploadedBy: user.id,
+      filename: "lal_qila_diwan_e_aam.jpg",
+      caption: "Interior architecture of Diwan-e-Aam",
+      isVerified: false,
+      isApproved: false,
+      verificationCount: 0,
+      reportCount: 0,
+      uploadedAt: new Date(Date.now() - 24 * 60 * 60 * 1000), // 1 day ago
+    };
+    this.photos.set(pendingPhoto3.id, pendingPhoto3);
   }
 
   async getUser(id: number): Promise<User | undefined> {
@@ -220,6 +263,7 @@ export class MemStorage implements IStorage {
     const user: User = {
       ...insertUser,
       id: this.currentUserId++,
+      role: insertUser.role || "user",
       createdAt: new Date(),
     };
     this.users.set(user.id, user);
@@ -288,6 +332,14 @@ export class MemStorage implements IStorage {
     const monument: Monument = {
       ...insertMonument,
       id: this.currentMonumentId++,
+      alternateNames: insertMonument.alternateNames || null,
+      coordinates: insertMonument.coordinates || null,
+      builtYear: insertMonument.builtYear || null,
+      builder: insertMonument.builder || null,
+      visitingHours: insertMonument.visitingHours || null,
+      entryFee: insertMonument.entryFee || null,
+      address: insertMonument.address || null,
+      isUnescoSite: insertMonument.isUnescoSite || false,
       createdAt: new Date(),
     };
     this.monuments.set(monument.id, monument);
@@ -315,6 +367,12 @@ export class MemStorage implements IStorage {
     const source: Source = {
       ...insertSource,
       id: this.currentSourceId++,
+      author: insertSource.author || null,
+      volume: insertSource.volume || null,
+      page: insertSource.page || null,
+      year: insertSource.year || null,
+      urduText: insertSource.urduText || null,
+      englishTranslation: insertSource.englishTranslation || null,
       createdAt: new Date(),
     };
     this.sources.set(source.id, source);
@@ -363,6 +421,11 @@ export class MemStorage implements IStorage {
     const photo: Photo = {
       ...insertPhoto,
       id: this.currentPhotoId++,
+      caption: insertPhoto.caption || null,
+      isVerified: insertPhoto.isVerified || false,
+      isApproved: insertPhoto.isApproved || false,
+      verificationCount: insertPhoto.verificationCount || 0,
+      reportCount: insertPhoto.reportCount || 0,
       uploadedAt: new Date(),
     };
     this.photos.set(photo.id, photo);
