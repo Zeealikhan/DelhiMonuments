@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@400;500;600&display=swap');
+
+:root {
+  --background: 38 23% 97%; /* #FAF4EF */
+  --foreground: 210 11% 12%; /* #1F1F1F */
+  --muted: 38 15% 94%; /* #F0EBE5 */
+  --muted-foreground: 27 20% 35%; /* #5B4636 */
+  --popover: 0 0% 100%;
+  --popover-foreground: 210 11% 12%;
+  --card: 0 0% 100%;
+  --card-foreground: 210 11% 12%;
+  --border: 38 23% 88%; /* #E5D9CC */
+  --input: 38 23% 88%;
+  --primary: 184 100% 15%; /* #00474F */
+  --primary-foreground: 0 0% 98%;
+  --secondary: 38 15% 94%;
+  --secondary-foreground: 210 11% 12%;
+  --accent: 33 29% 49%; /* #A67C52 */
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 60 9% 98%;
+  --ring: 210 11% 12%;
+  --radius: 0.5rem;
+  
+  /* Heritage colors */
+  --heritage-black: 210 11% 12%; /* #1F1F1F */
+  --heritage-brown: 27 20% 35%; /* #5B4636 */
+  --heritage-brass: 33 29% 49%; /* #A67C52 */
+  --heritage-teal: 184 100% 15%; /* #00474F */
+  --heritage-deep: 14 28% 23%; /* #4B2E2B */
+  --parchment: 38 23% 97%; /* #FAF4EF */
+}
+
+.dark {
+  --background: 210 11% 4%; /* #0A0A0B */
+  --foreground: 0 0% 98%;
+  --muted: 210 11% 15%;
+  --muted-foreground: 210 11% 60%;
+  --popover: 210 11% 4%;
+  --popover-foreground: 0 0% 98%;
+  --card: 210 11% 4%;
+  --card-foreground: 0 0% 98%;
+  --border: 210 11% 15%;
+  --input: 210 11% 15%;
+  --primary: 184 100% 25%; /* #006B7A */
+  --primary-foreground: 0 0% 98%;
+  --secondary: 210 11% 15%;
+  --secondary-foreground: 0 0% 98%;
+  --accent: 33 29% 60%; /* #B5946B */
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 62% 31%;
+  --destructive-foreground: 0 0% 98%;
+  --ring: 210 11% 84%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+    background-color: hsl(var(--parchment));
+  }
+
+  .font-playfair {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-urdu {
+    font-family: 'Noto Nastaliq Urdu', serif;
+  }
+}
+
+@layer components {
+  .heritage-shadow {
+    box-shadow: 0 4px 20px hsla(var(--heritage-deep), 0.1);
+  }
+
+  .parchment-bg {
+    background-color: hsl(var(--parchment));
+    background-image: 
+      radial-gradient(circle at 25px 25px, hsl(var(--heritage-brass), 0.05) 1px, transparent 1px),
+      radial-gradient(circle at 75px 75px, hsl(var(--heritage-brown), 0.03) 1px, transparent 1px);
+    background-size: 100px 100px;
+  }
+
+  .urdu-text {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    direction: rtl;
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  .masonry-grid {
+    column-count: 1;
+    column-gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .masonry-grid {
+      column-count: 2;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .masonry-grid {
+      column-count: 3;
+    }
+  }
+
+  .masonry-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+
+  /* Custom colors */
+  .text-heritage-black {
+    color: hsl(var(--heritage-black));
+  }
+
+  .text-heritage-brown {
+    color: hsl(var(--heritage-brown));
+  }
+
+  .text-heritage-brass {
+    color: hsl(var(--heritage-brass));
+  }
+
+  .text-heritage-teal {
+    color: hsl(var(--heritage-teal));
+  }
+
+  .text-heritage-deep {
+    color: hsl(var(--heritage-deep));
+  }
+
+  .bg-heritage-black {
+    background-color: hsl(var(--heritage-black));
+  }
+
+  .bg-heritage-brown {
+    background-color: hsl(var(--heritage-brown));
+  }
+
+  .bg-heritage-brass {
+    background-color: hsl(var(--heritage-brass));
+  }
+
+  .bg-heritage-teal {
+    background-color: hsl(var(--heritage-teal));
+  }
+
+  .bg-heritage-deep {
+    background-color: hsl(var(--heritage-deep));
+  }
+
+  .border-heritage-brass {
+    border-color: hsl(var(--heritage-brass));
+  }
+
+  .hover\:bg-heritage-brass:hover {
+    background-color: hsl(var(--heritage-brass));
+  }
+
+  .hover\:bg-heritage-deep:hover {
+    background-color: hsl(var(--heritage-deep));
+  }
+
+  .hover\:bg-heritage-teal:hover {
+    background-color: hsl(var(--heritage-teal));
+  }
+
+  .hover\:text-heritage-teal:hover {
+    color: hsl(var(--heritage-teal));
+  }
+
+  .hover\:text-heritage-deep:hover {
+    color: hsl(var(--heritage-deep));
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
