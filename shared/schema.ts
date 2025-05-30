@@ -1,4 +1,5 @@
 import { pgTable, text, serial, integer, boolean, timestamp, varchar } from "drizzle-orm/pg-core";
+import { relations } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -112,3 +113,44 @@ export type MonumentWithSources = Monument & {
 export type PhotoWithUser = Photo & {
   uploader: Pick<User, 'id' | 'username'>;
 };
+
+// Database relations
+export const usersRelations = relations(users, ({ many }) => ({
+  photos: many(photos),
+  photoVerifications: many(photoVerifications),
+}));
+
+export const monumentsRelations = relations(monuments, ({ many }) => ({
+  sources: many(sources),
+  photos: many(photos),
+}));
+
+export const sourcesRelations = relations(sources, ({ one }) => ({
+  monument: one(monuments, {
+    fields: [sources.monumentId],
+    references: [monuments.id],
+  }),
+}));
+
+export const photosRelations = relations(photos, ({ one, many }) => ({
+  monument: one(monuments, {
+    fields: [photos.monumentId],
+    references: [monuments.id],
+  }),
+  uploader: one(users, {
+    fields: [photos.uploadedBy],
+    references: [users.id],
+  }),
+  verifications: many(photoVerifications),
+}));
+
+export const photoVerificationsRelations = relations(photoVerifications, ({ one }) => ({
+  photo: one(photos, {
+    fields: [photoVerifications.photoId],
+    references: [photos.id],
+  }),
+  user: one(users, {
+    fields: [photoVerifications.userId],
+    references: [users.id],
+  }),
+}));

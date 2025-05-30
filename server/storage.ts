@@ -499,4 +499,220 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+import { users, monuments, sources, photos, photoVerifications, type User, type Monument, type Source, type Photo, type PhotoVerification, type InsertUser, type InsertMonument, type InsertSource, type InsertPhoto, type InsertPhotoVerification, type MonumentWithSources, type PhotoWithUser } from "@shared/schema";
+import { db } from "./db";
+import { eq, and, like, desc, count } from "drizzle-orm";
+
+export class DatabaseStorage implements IStorage {
+  async getUser(id: number): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(insertUser)
+      .returning();
+    return user;
+  }
+
+  async getMonuments(filters?: {
+    search?: string;
+    region?: string;
+    era?: string;
+    category?: string;
+    hasPhotos?: boolean;
+  }): Promise<Monument[]> {
+    let query = db.select().from(monuments);
+    
+    if (filters?.search) {
+      query = query.where(like(monuments.name, `%${filters.search}%`));
+    }
+    if (filters?.region) {
+      query = query.where(eq(monuments.region, filters.region));
+    }
+    if (filters?.era) {
+      query = query.where(eq(monuments.era, filters.era));
+    }
+    if (filters?.category) {
+      query = query.where(eq(monuments.category, filters.category));
+    }
+    
+    return await query;
+  }
+
+  async getMonument(id: number): Promise<MonumentWithSources | undefined> {
+    const [monument] = await db.select().from(monuments).where(eq(monuments.id, id));
+    if (!monument) return undefined;
+
+    const monumentSources = await db.select().from(sources).where(eq(sources.monumentId, id));
+    const monumentPhotos = await db.select().from(photos).where(eq(photos.monumentId, id));
+
+    return {
+      ...monument,
+      sources: monumentSources,
+      photos: monumentPhotos,
+      photoCount: monumentPhotos.length,
+    };
+  }
+
+  async createMonument(monument: InsertMonument): Promise<Monument> {
+    const [createdMonument] = await db
+      .insert(monuments)
+      .values(monument)
+      .returning();
+    return createdMonument;
+  }
+
+  async updateMonument(id: number, monument: Partial<InsertMonument>): Promise<Monument | undefined> {
+    const [updatedMonument] = await db
+      .update(monuments)
+      .set(monument)
+      .where(eq(monuments.id, id))
+      .returning();
+    return updatedMonument || undefined;
+  }
+
+  async deleteMonument(id: number): Promise<boolean> {
+    const result = await db.delete(monuments).where(eq(monuments.id, id));
+    return result.rowCount > 0;
+  }
+
+  async getSourcesByMonument(monumentId: number): Promise<Source[]> {
+    return await db.select().from(sources).where(eq(sources.monumentId, monumentId));
+  }
+
+  async createSource(source: InsertSource): Promise<Source> {
+    const [createdSource] = await db
+      .insert(sources)
+      .values(source)
+      .returning();
+    return createdSource;
+  }
+
+  async updateSource(id: number, source: Partial<InsertSource>): Promise<Source | undefined> {
+    const [updatedSource] = await db
+      .update(sources)
+      .set(source)
+      .where(eq(sources.id, id))
+      .returning();
+    return updatedSource || undefined;
+  }
+
+  async deleteSource(id: number): Promise<boolean> {
+    const result = await db.delete(sources).where(eq(sources.id, id));
+    return result.rowCount > 0;
+  }
+
+  async getPhotosByMonument(monumentId: number): Promise<PhotoWithUser[]> {
+    const monumentPhotos = await db
+      .select({
+        photo: photos,
+        uploader: { id: users.id, username: users.username }
+      })
+      .from(photos)
+      .leftJoin(users, eq(photos.uploadedBy, users.id))
+      .where(eq(photos.monumentId, monumentId));
+
+    return monumentPhotos.map(row => ({
+      ...row.photo,
+      uploader: row.uploader || { id: 0, username: "Unknown" }
+    }));
+  }
+
+  async getPhoto(id: number): Promise<PhotoWithUser | undefined> {
+    const [result] = await db
+      .select({
+        photo: photos,
+        uploader: { id: users.id, username: users.username }
+      })
+      .from(photos)
+      .leftJoin(users, eq(photos.uploadedBy, users.id))
+      .where(eq(photos.id, id));
+
+    if (!result) return undefined;
+
+    return {
+      ...result.photo,
+      uploader: result.uploader || { id: 0, username: "Unknown" }
+    };
+  }
+
+  async createPhoto(photo: InsertPhoto): Promise<Photo> {
+    const [createdPhoto] = await db
+      .insert(photos)
+      .values(photo)
+      .returning();
+    return createdPhoto;
+  }
+
+  async updatePhoto(id: number, photo: Partial<InsertPhoto>): Promise<Photo | undefined> {
+    const [updatedPhoto] = await db
+      .update(photos)
+      .set(photo)
+      .where(eq(photos.id, id))
+      .returning();
+    return updatedPhoto || undefined;
+  }
+
+  async deletePhoto(id: number): Promise<boolean> {
+    const result = await db.delete(photos).where(eq(photos.id, id));
+    return result.rowCount > 0;
+  }
+
+  async getPendingPhotos(): Promise<PhotoWithUser[]> {
+    const pendingPhotos = await db
+      .select({
+        photo: photos,
+        uploader: { id: users.id, username: users.username }
+      })
+      .from(photos)
+      .leftJoin(users, eq(photos.uploadedBy, users.id))
+      .where(eq(photos.isApproved, false))
+      .orderBy(desc(photos.uploadedAt));
+
+    return pendingPhotos.map(row => ({
+      ...row.photo,
+      uploader: row.uploader || { id: 0, username: "Unknown" }
+    }));
+  }
+
+  async verifyPhoto(verification: InsertPhotoVerification): Promise<PhotoVerification> {
+    const [createdVerification] = await db
+      .insert(photoVerifications)
+      .values(verification)
+      .returning();
+    return createdVerification;
+  }
+
+  async getPhotoVerifications(photoId: number): Promise<PhotoVerification[]> {
+    return await db.select().from(photoVerifications).where(eq(photoVerifications.photoId, photoId));
+  }
+
+  async getAdminStats(): Promise<{
+    totalMonuments: number;
+    pendingPhotos: number;
+    totalSources: number;
+    activeUsers: number;
+  }> {
+    const [monumentCount] = await db.select({ count: count() }).from(monuments);
+    const [pendingPhotoCount] = await db.select({ count: count() }).from(photos).where(eq(photos.isApproved, false));
+    const [sourceCount] = await db.select({ count: count() }).from(sources);
+    const [userCount] = await db.select({ count: count() }).from(users);
+
+    return {
+      totalMonuments: monumentCount.count,
+      pendingPhotos: pendingPhotoCount.count,
+      totalSources: sourceCount.count,
+      activeUsers: userCount.count,
+    };
+  }
+}
+
+export const storage = new DatabaseStorage();
