@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delhi Heritage — Monuments of the Capital</title>
+<meta name="description" content="Explore Delhi's monuments: Red Fort, Humayun's Tomb, Qutub Minar, Jama Masjid, Lodhi Gardens and more — history, visiting info and stories.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Newsreader:ital,opsz@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#8a3324;--sand2:#6e2718;--cream:#f7efe3;--paper:#fffaf0;--ink:#2b1d16;--gold:#b98a3c;--marble:#efe6d8}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Newsreader,Georgia,serif}
+a{color:inherit}.wrap{max-width:1120px;margin:auto;padding:0 20px}
+.masthead{background:var(--sand2);color:var(--cream);text-align:center;padding:34px 20px 0}
+.dateline{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#e8cfae}
+h1{font-family:Fraunces,serif;font-size:clamp(42px,7vw,76px);margin:8px 0 2px;line-height:1}
+.tagline{font-style:italic;font-size:19px;color:#f0ddc2;margin-bottom:22px}
+.arches{height:34px;background:radial-gradient(circle at 25px -6px,transparent 24px,var(--cream) 25px);background-size:50px 34px}
+nav{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;padding:14px;font-family:Inter,sans-serif;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-bottom:2px solid var(--ink)}
+nav a{text-decoration:none}nav a:hover{color:var(--sand)}
+.hero{padding:52px 0 30px;text-align:center}
+.hero h2{font-family:Fraunces,serif;font-size:clamp(30px,5vw,48px);margin:0 auto 12px;max-width:760px;line-height:1.15}
+.hero p{font-size:19px;line-height:1.7;max-width:720px;margin:auto;color:#5a4638}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:28px 0 6px}
+.stat{border:1px solid #d8c6a8;background:var(--paper);padding:14px 22px;min-width:140px}
+.stat b{font-family:Fraunces,serif;font-size:28px;color:var(--sand);display:block}
+.stat span{font-family:Inter,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7a6350}
+.controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:26px 0}
+.controls input,.controls select{padding:12px 14px;border:1px solid #cbb892;background:var(--paper);font-family:Inter,sans-serif;font-size:15px;border-radius:99px}
+.controls input{min-width:min(320px,90vw)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;padding-bottom:50px}
+.card{background:var(--paper);border:1px solid #e0d0b2;overflow:hidden;display:flex;flex-direction:column}
+.card .top{height:150px;position:relative;display:flex;align-items:flex-end;padding:16px 16px 56px;color:#fff}
+.card .top:before{content:"";position:absolute;inset:auto 0 0;height:44px;background:radial-gradient(circle at 22px -4px,transparent 21px,var(--paper) 22px);background-size:44px 44px}
+.era{position:relative;font-family:Inter,sans-serif;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;background:#00000055;padding:5px 10px;border-radius:99px}
+.card .body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-family:Fraunces,serif;font-size:27px;margin:0}
+.meta{font-family:Inter,sans-serif;font-size:13px;color:#7a6350}
+.card p{line-height:1.65;margin:0;color:#4c3a2e;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-family:Inter,sans-serif;font-size:11px;border:1px solid #d8c6a8;padding:3px 9px;border-radius:99px;color:#7a5636}
+.btn{display:inline-block;text-align:center;background:var(--sand);color:#fff;text-decoration:none;font-family:Inter,sans-serif;font-weight:700;padding:11px;border-radius:99px;border:0;cursor:pointer}
+.btn:hover{background:var(--sand2)}
+section.band{background:var(--sand2);color:var(--cream);padding:54px 0}
+section.band h2{font-family:Fraunces,serif;font-size:38px;margin:0 0 8px}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-top:26px}
+.tl{border-top:3px solid var(--gold);padding-top:12px}.tl b{font-family:Fraunces,serif;font-size:22px;color:#e8cfae;display:block}
+.tl span{line-height:1.55;color:#f0ddc2}
+.visit{padding:54px 0}.visit h2{font-family:Fraunces,serif;font-size:38px;margin:0 0 14px}
+.visitgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.visitcard{background:var(--paper);border:1px solid #e0d0b2;padding:20px;line-height:1.65}
+.visitcard h3{font-family:Fraunces,serif;margin:0 0 6px;color:var(--sand)}
+footer{background:#241611;color:#e8d9c2;padding:34px 0;text-align:center}
+footer .name{font-family:Fraunces,serif;font-size:26px;color:#fff}
+dialog{border:0;max-width:640px;width:92vw;padding:0;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#0009}.dlg{padding:28px}.dlg h3{font-family:Fraunces,serif;font-size:34px;margin:0 0 6px}
+.dlg p{line-height:1.75}.close{float:right;background:none;border:0;font-size:26px;cursor:pointer}
+@media(max-width:640px){.grid{grid-template-columns:1fr}nav{gap:14px}}
+</style></head><body>
+<header class="masthead">
+<div class="dateline">Delhi · Seven Cities · One Capital</div>
+<h1>Delhi Heritage</h1>
+<div class="tagline">Monuments, tombs and stories of the capital</div>
+<div class="arches"></div>
+</header>
+<nav><a href="#monuments">Monuments</a><a href="#timeline">Timeline</a><a href="#visit">Plan a visit</a></nav>
+<main class="wrap">
+<div class="hero">
+<h2>A city built again and again, in red sandstone and white marble</h2>
+<p>From the Qutub Minar of the Sultanate to the Red Fort of the Mughals and the avenues of New Delhi — explore the monuments that carry eight centuries of history.</p>
+<div class="stats">
+<div class="stat"><b>10</b><span>Monuments</span></div>
+<div class="stat"><b>3</b><span>UNESCO sites</span></div>
+<div class="stat"><b>800+</b><span>Years of history</span></div>
+<div class="stat"><b>7</b><span>Historic cities</span></div>
+</div>
+</div>
+<div class="controls" id="monuments">
+<input id="search" type="search" placeholder="Search a monument…">
+<select id="era"><option value="">All eras</option><option>Sultanate</option><option>Mughal</option><option>Colonial</option><option>Ancient</option></select>
+<select id="type"><option value="">All types</option><option>Fort</option><option>Tomb</option><option>Mosque</option><option>Memorial</option><option>Garden</option><option>Stepwell</option></select>
+</div>
+<div class="grid" id="grid"></div>
+</main>
+<section class="band" id="timeline"><div class="wrap">
+<h2>Delhi through the centuries</h2>
+<p style="color:#f0ddc2;font-size:18px">Every ruler rebuilt Delhi in his own image. The stones remember all of them.</p>
+<div class="timeline">
+<div class="tl"><b>1193</b><span>Qutub Minar rises over the first city of Delhi, Qila Rai Pithora.</span></div>
+<div class="tl"><b>1540s</b><span>Sher Shah Suri builds Purana Qila, the old fort by the Yamuna.</span></div>
+<div class="tl"><b>1570</b><span>Humayun's Tomb is completed — the garden-tomb that inspired the Taj Mahal.</span></div>
+<div class="tl"><b>1648</b><span>Shah Jahan completes the Red Fort and Jama Masjid; Shahjahanabad is born.</span></div>
+<div class="tl"><b>1931</b><span>New Delhi is inaugurated, with India Gate on the ceremonial axis.</span></div>
+</div></div></section>
+<section class="visit wrap" id="visit">
+<h2>Plan a visit</h2>
+<div class="visitgrid">
+<div class="visitcard"><h3>Best time</h3>October to March, early morning. Summers cross 45°C; monuments are best at opening time.</div>
+<div class="visitcard"><h3>Getting around</h3>Delhi Metro reaches most monuments — Qutub Minar, Jama Masjid, Central Secretariat and Jor Bagh stations cover the list.</div>
+<div class="visitcard"><h3>Tickets</h3>ASI monuments charge a small entry fee; Fridays are free at some sites. Carry ID and expect security checks at the Red Fort.</div>
+<div class="visitcard"><h3>Respect the stones</h3>These are living places of worship and memory. Dress modestly at mosques and tombs, and never climb on carved stone.</div>
+</div></section>
+<footer><div class="name">Delhi Heritage</div>
+<p>Built by Zeeshan Ali Khan · Companion to <a href="https://zeealikhan.github.io/bayan-e-rampur-prototype/" style="color:#e8cfae">Bayan-e-Rampur</a></p></footer>
+<dialog id="dlg"><div class="dlg"><button class="close" onclick="dlg.close()">×</button><div id="dlgBody"></div></div></dialog>
+<script>
+const M=[
+{n:"Red Fort",era:"Mughal",type:"Fort",year:"1648",area:"Old Delhi",c:"#8a3324",unesco:true,tags:["Shah Jahan","Sandstone","Independence Day"],d:"Shah Jahan's palace-fort of red sandstone, seat of Mughal power for nearly 200 years. Every 15 August, the Prime Minister addresses the nation from its ramparts.",v:"Open Tue–Sun, sunrise to sunset. Nearest metro: Lal Quila."},
+{n:"Humayun's Tomb",era:"Mughal",type:"Tomb",year:"1570",area:"Nizamuddin East",c:"#7a4a2b",unesco:true,tags:["Garden tomb","Persian","Taj Mahal precursor"],d:"The first garden-tomb of the subcontinent, built by Haji Begum for Emperor Humayun. Its charbagh gardens and double dome directly inspired the Taj Mahal.",v:"Open daily, sunrise to sunset. Nearest metro: JLN Stadium."},
+{n:"Qutub Minar",era:"Sultanate",type:"Memorial",year:"1193",area:"Mehrauli",c:"#93502e",unesco:true,tags:["73 metres","Victory tower","Iron Pillar"],d:"A 73-metre victory tower of red sandstone and marble, begun by Qutb-ud-din Aibak. Beside it stands the rust-resistant Iron Pillar, older than the tower itself.",v:"Open daily. Nearest metro: Qutub Minar."},
+{n:"Jama Masjid",era:"Mughal",type:"Mosque",year:"1656",area:"Old Delhi",c:"#6e2718",tags:["Shah Jahan","Courtyard","Old Delhi"],d:"One of India's largest mosques, built by Shah Jahan above the lanes of Shahjahanabad. Its courtyard holds twenty-five thousand worshippers.",v:"Open daily except prayer hours for visitors. Nearest metro: Jama Masjid."},
+{n:"Purana Qila",era:"Sultanate",type:"Fort",year:"1540s",area:"Mathura Road",c:"#7c3f21",tags:["Sher Shah Suri","Yamuna","Indraprastha"],d:"The Old Fort of Sher Shah Suri and Humayun, raised where tradition places Indraprastha of the Mahabharata. Its gates still guard the Yamuna floodplain.",v:"Open daily. Nearest metro: Supreme Court."},
+{n:"Lodhi Gardens",era:"Sultanate",type:"Garden",year:"15th century",area:"Lodhi Road",c:"#5d6b3a",tags:["Lodhi tombs","Morning walks","Bada Gumbad"],d:"Tombs of the Sayyid and Lodhi sultans scattered through ninety acres of lawns — Delhi's most loved morning garden, where history shares space with joggers.",v:"Open daily, free entry. Nearest metro: Jor Bagh."},
+{n:"Safdarjung Tomb",era:"Mughal",type:"Tomb",year:"1754",area:"Safdarjung",c:"#8a5a33",tags:["Last Mughal garden tomb","Charbagh"],d:"The last monumental garden-tomb of the Mughals, built for Nawab Safdarjung. Marble was stripped from it for later buildings, yet its dome still commands the avenue.",v:"Open daily. Nearest metro: Jor Bagh."},
+{n:"Agrasen ki Baoli",era:"Ancient",type:"Stepwell",year:"14th century",area:"Connaught Place",c:"#4f5a52",tags:["Stepwell","108 steps","Hidden Delhi"],d:"A 60-metre stepwell hidden between the towers of Connaught Place — 108 steps descending into cool shadow, attributed to the legendary King Agrasen.",v:"Open daily, free entry. Nearest metro: Barakhamba Road."},
+{n:"Hauz Khas",era:"Sultanate",type:"Tomb",year:"1350s",area:"Hauz Khas Village",c:"#6b4a35",tags:["Firoz Shah","Reservoir","Madrasa"],d:"Firoz Shah Tughlaq's tomb, madrasa and royal tank — a medieval university town whose ruins now overlook a lake and a village of cafes.",v:"Open daily. Nearest metro: Hauz Khas."},
+{n:"India Gate",era:"Colonial",type:"Memorial",year:"1931",area:"Central Vista",c:"#9a6a3a",tags:["War memorial","Amar Jawan Jyoti","Kartavya Path"],d:"Lutyens' 42-metre arch honouring 70,000 soldiers of the First World War. The eternal flame beneath it burns for the unknown soldier.",v:"Open always, free. Nearest metro: Central Secretariat."}];
+const grid=document.getElementById('grid');
+function render(){const q=search.value.toLowerCase(),e=era.value,t=type.value;
+ grid.innerHTML=M.filter(m=>(!q||m.n.toLowerCase().includes(q)||m.area.toLowerCase().includes(q))&&(!e||m.era==e)&&(!t||m.type==t))
+ .map(m=>`<article class="card"><div class="top" style="background:linear-gradient(160deg,${m.c},#2b1d16)"><span class="era">${m.era} · ${m.year}${m.unesco?' · UNESCO':''}</span></div>
+ <div class="body"><h3>${m.n}</h3><div class="meta">📍 ${m.area} · ${m.type}</div><p>${m.d}</p>
+ <div class="tags">${m.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+ <button class="btn" onclick="openM('${m.n.replace(/'/g,"\\'")}')">Read & visiting info</button></div></article>`).join('')
+ ||'<p>No monument matches. Try another search.</p>';}
+function openM(name){const m=M.find(x=>x.n==name);
+ dlgBody.innerHTML=`<h3>${m.n}</h3><div class="meta">${m.era} · ${m.year} · 📍 ${m.area}${m.unesco?' · UNESCO World Heritage':''}</div>
+ <p>${m.d}</p><p><b>Visiting:</b> ${m.v}</p>
+ <a class="btn" target="_blank" rel="noreferrer" href="https://www.google.com/maps/search/${encodeURIComponent(m.n+' Delhi')}">Open in Google Maps</a>`;
+ dlg.showModal();}
+search.oninput=render;era.onchange=render;type.onchange=render;render();
+</script></body></html>
